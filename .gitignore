@@ -1,0 +1,10 @@
+# Private: logins, tokens and your own settings
+.env
+run.py
+cookies/
+data/
+logs/
+analytics/
+
+__pycache__/
+*.pyc

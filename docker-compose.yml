@@ -1,0 +1,18 @@
+services:
+  miner:
+    image: ghcr.io/defterchain/twitch-miner-discord:latest
+    # To build it yourself (needed on ARM, like a Raspberry Pi), replace the line above with:
+    # build: .
+    container_name: twitch-miner
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-UTC}
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      - DISCORD_CATEGORY_ID=${DISCORD_CATEGORY_ID:-}
+      - DISCORD_COMMANDS_CHANNEL_ID=${DISCORD_COMMANDS_CHANNEL_ID:-}
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+      - MAX_USERS=${MAX_USERS:-10}
+      - MAX_STREAMERS=${MAX_STREAMERS:-15}
+    volumes:
+      - ./data:/usr/src/app/data
